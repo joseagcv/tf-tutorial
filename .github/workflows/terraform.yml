@@ -76,4 +76,4 @@ jobs:
 
       - name: Terraform Apply
         if: inputs.action == 'destroy'
-        run: terraform destroy -input=false -lock-timeout=5m tfplan
+        run: terraform destroy -input=false -lock-timeout=5m
