@@ -21,7 +21,7 @@ env:
 jobs:
 
   validate:
-    runs_on: ubuntu-latest
+    runs-on: ubuntu-latest
 
     steps:
 
