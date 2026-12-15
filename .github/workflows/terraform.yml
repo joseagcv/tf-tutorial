@@ -77,5 +77,5 @@ jobs:
 
       - name: Terraform Destroy
         if: inputs.action == 'destroy'
-        run: terraform destroy terraform destroy -auto-approve -input=false -lock-timeout=5m
+        run: terraform destroy -auto-approve -input=false -lock-timeout=5m
 
