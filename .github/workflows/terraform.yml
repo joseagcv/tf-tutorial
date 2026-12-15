@@ -68,6 +68,7 @@ jobs:
         run: terraform init -input=false
 
       - name: Terraform Plan
+        if: inputs.action != 'destroy'
         run: terraform plan -input=false -lock-timeout=5m -out=tfplan
 
       - name: Terraform Apply
