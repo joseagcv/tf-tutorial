@@ -1,0 +1,43 @@
+name: Despliegue Terraform
+
+on:
+  pull_request:
+    - main
+  workflow_dispatch:
+    inputs:
+      action:
+        description: Planificar o desplegar
+        required: true
+        default: plan
+        type: choice
+        options:
+          - plan
+          - apply
+
+env:
+  TF_IN_AUTOMATION: "true"
+  TD_INPUT: "false"
+
+jobs:
+
+  validate:
+    runs_on: ubuntu-latest
+
+    steps:
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ vars.TERRAFORM_VERSION }}
+
+      - name: Terraform Format
+        run: terraform fmt -check -recursive
+
+      - name: Terraform Init
+        run: terraform init -backend=false -input=false
+
+      - name: Terraform Validate
+        run: terraform validate
