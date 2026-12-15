@@ -2,7 +2,8 @@ name: Despliegue Terraform
 
 on:
   pull_request:
-    - main
+    branches:
+      - main
   workflow_dispatch:
     inputs:
       action:
