@@ -14,6 +14,7 @@ on:
         options:
           - plan
           - apply
+          - destroy
 
 env:
   TF_IN_AUTOMATION: "true"
@@ -72,3 +73,7 @@ jobs:
       - name: Terraform Apply
         if: inputs.action == 'apply'
         run: terraform apply -input=false -lock-timeout=5m tfplan
+
+      - name: Terraform Apply
+        if: inputs.action == 'destroy'
+        run: terraform destroy -input=false -lock-timeout=5m tfplan
